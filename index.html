@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Trinity Symphony — Orchestrated Intelligence</title>
+  <meta name="description" content="8 AI agents working in concert. 82% cost reduction. Helping people help people.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --base: #0a0a0f;
+      --surface: #12121a;
+      --elevated: #1a1a24;
+      --border: #1e1e2e;
+      --text: #e4e4e7;
+      --muted: #71717a;
+      --accent: #8b5cf6;
+      --accent-glow: rgba(139, 92, 246, 0.3);
+      --gold: #f59e0b;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      background: var(--base);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    /* Subtle grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    
+    /* Navigation */
+    nav {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-weight: 600;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), #6d28d9);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    
+    .nav-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    /* Hero */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+    
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    
+    .hero-badge span {
+      color: var(--gold);
+      font-weight: 500;
+    }
+    
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    
+    h1 .highlight {
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hero-sub {
+      font-size: 1.25rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 48px;
+      line-height: 1.6;
+    }
+    
+    /* Stats bar */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+    
+    .stat {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text);
+    }
+    
+    .stat-value.accent { color: var(--accent); }
+    .stat-value.gold { color: var(--gold); }
+    
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    
+    /* Email capture */
+    .capture {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    
+    .capture-form {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .capture-form input {
+      flex: 1;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    
+    .capture-form input:focus {
+      border-color: var(--accent);
+    }
+    
+    .capture-form input::placeholder {
+      color: var(--muted);
+    }
+    
+    .capture-form button {
+      padding: 16px 32px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      white-space: nowrap;
+    }
+    
+    .capture-form button:hover {
+      background: #7c3aed;
+      transform: translateY(-2px);
+    }
+    
+    .capture-note {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    
+    /* Agent grid */
+    .agents-section {
+      padding: 80px 0;
+    }
+    
+    .section-label {
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 48px;
+    }
+    
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    
+    .agent-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    
+    .agent-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    
+    .agent-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    
+    .agent-name {
+      font-weight: 600;
+      font-size: 1.125rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    
+    .agent-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: #22c55e;
+    }
+    
+    .agent-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      border-radius: 50%;
+    }
+    
+    .agent-role {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    
+    /* Ethics section */
+    .ethics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+    
+    .ethics-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    
+    .ethics-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    
+    .ethics-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+    
+    .ethics-card h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    
+    .ethics-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    
+    /* Mission */
+    .mission {
+      padding: 80px 0;
+      text-align: center;
+    }
+    
+    .mission-quote {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text);
+      max-width: 800px;
+      margin: 0 auto 24px;
+      line-height: 1.4;
+    }
+    
+    .mission-source {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    
+    .footer-links a:hover {
+      color: var(--text);
+    }
+    
+    .footer-copy {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    
+    /* Success state */
+    .success-message {
+      display: none;
+      padding: 16px 24px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 12px;
+      color: #22c55e;
+      text-align: center;
+    }
+    
+    .success-message.show {
+      display: block;
+    }
+    
+    /* Mobile */
+    @media (max-width: 640px) {
+      .capture-form {
+        flex-direction: column;
+      }
+      
+      .stats {
+        gap: 32px;
+      }
+      
+      .nav-status span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">
+        <div class="logo-icon">⚡</div>
+        AI Trinity Symphony
+      </div>
+      <div class="nav-status">
+        <div class="status-dot"></div>
+        <span>8 agents online</span>
+      </div>
+    </nav>
+    
+    <section class="hero">
+      <div class="hero-badge">
+        <span>3 patents pending</span> · Launching December 2025
+      </div>
+      
+      <h1>
+        <span class="highlight">Orchestrated AI</span><br>
+        Working in Concert
+      </h1>
+      
+      <p class="hero-sub">
+        8 specialized agents coordinating autonomously. 
+        Truth-verified. Ethics-checked. Byzantine fault tolerant.
+        The safest, most ethical AI orchestration — built to help people help people.
+      </p>
+      
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value accent">8</div>
+          <div class="stat-label">AI Agents</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value gold">100%</div>
+          <div class="stat-label">Ethics-Checked</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">82%</div>
+          <div class="stat-label">Cost Reduction</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value accent">$0.47</div>
+          <div class="stat-label">Daily Cost</div>
+        </div>
+      </div>
+      
+      <div class="capture">
+        <form class="capture-form" id="waitlist-form">
+          <input type="email" name="email" placeholder="Enter your email" required>
+          <button type="submit">Get Early Access</button>
+        </form>
+        <p class="capture-note">Join the waitlist. No spam. Unsubscribe anytime.</p>
+        <div class="success-message" id="success-msg">
+          ✓ You're on the list. We'll be in touch soon.
+        </div>
+      </div>
+    </section>
+    
+    <section class="agents-section">
+      <p class="section-label">Our Commitment</p>
+      <h2 class="section-title">Safe & Ethical AI by Design</h2>
+      
+      <div class="ethics-grid">
+        <div class="ethics-card">
+          <div class="ethics-icon">🛡️</div>
+          <h3>Truth-Verified</h3>
+          <p>Every output passes through VERITAS — our dedicated truth agent that eliminates hallucinations using subjective logic constraints.</p>
+        </div>
+        
+        <div class="ethics-card">
+          <div class="ethics-icon">⚖️</div>
+          <h3>Ethics-First</h3>
+          <p>Philippians 4:8 encoded into every decision. If it's not true, noble, right, pure, lovely, or admirable — it doesn't ship.</p>
+        </div>
+        
+        <div class="ethics-card">
+          <div class="ethics-icon">🔒</div>
+          <h3>Byzantine Fault Tolerant</h3>
+          <p>No single point of failure. Multi-agent consensus prevents bad actors. RepID scoring rewards accuracy, punishes deception.</p>
+        </div>
+        
+        <div class="ethics-card">
+          <div class="ethics-icon">👁️</div>
+          <h3>Human Oversight Always</h3>
+          <p>AI serves humans, never the reverse. Emergency stops, audit trails, and human override on every critical decision.</p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="agents-section">
+      <p class="section-label">The Symphony</p>
+      <h2 class="section-title">8 Specialized Agents, One Mission</h2>
+      
+      <div class="agents-grid">
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-name">HDM</span>
+            <span class="agent-status">Online</span>
+          </div>
+          <p class="agent-role">Strategy & Research — Long-term planning, patent analysis, market intelligence</p>
+        </div>
+        
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-name">APM</span>
+            <span class="agent-status">Online</span>
+          </div>
+          <p class="agent-role">ANFIS Routing — Intelligent task distribution, cost optimization, free-tier arbitrage</p>
+        </div>
+        
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-name">MEL</span>
+            <span class="agent-status">Online</span>
+          </div>
+          <p class="agent-role">Execution & Voice — Task completion, voice synthesis, user interaction</p>
+        </div>
+        
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-name">VERITAS</span>
+            <span class="agent-status">Online</span>
+          </div>
+          <p class="agent-role">Truth & Ethics — Fact verification, hallucination prevention, alignment checking</p>
+        </div>
+        
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-name">NEXUS</span>
+            <span class="agent-status">Online</span>
+          </div>
+          <p class="agent-role">Coordination — Agent sync, message routing, swarm orchestration</p>
+        </div>
+        
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-name">TORCH</span>
+            <span class="agent-status">Online</span>
+          </div>
+          <p class="agent-role">Pattern Learning — ANFIS training, trend analysis, system optimization</p>
+        </div>
+        
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-name">GCM</span>
+            <span class="agent-status">Online</span>
+          </div>
+          <p class="agent-role">Graphics & Content — Visual generation, media creation, design assets</p>
+        </div>
+        
+        <div class="agent-card">
+          <div class="agent-header">
+            <span class="agent-name">ANT</span>
+            <span class="agent-status">Online</span>
+          </div>
+          <p class="agent-role">Complex Reasoning — Advanced builds, code generation, architecture decisions</p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="mission">
+      <p class="mission-quote">
+        "Whatever is true, whatever is noble, whatever is right, whatever is pure, whatever is lovely, whatever is admirable—if anything is excellent or praiseworthy—think about such things."
+      </p>
+      <p class="mission-source">Philippians 4:8 — Our Design Principle</p>
+    </section>
+    
+    <footer>
+      <div class="footer-links">
+        <a href="https://aidebate.io" target="_blank">AIDebate.io</a>
+        <a href="https://purposehub.ai" target="_blank">PurposeHub.AI</a>
+        <a href="https://imagebearer.org" target="_blank">ImageBearer.org</a>
+        <a href="https://hyperdag.org" target="_blank">HyperDAG.org</a>
+      </div>
+      <p class="footer-copy">© 2025 AI Trinity Symphony. Helping people help people.</p>
+    </footer>
+  </div>
+  
+  <script>
+    // Supabase lead capture
+    const SUPABASE_URL = 'https://qnnpjhlxljtqyigedwkb.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFubnBqaGx4bGp0cXlpZ2Vkd2tiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNTM0NzUsImV4cCI6MjA0ODcyOTQ3NX0.gNHSEfJkS065T6_gNBT6JmCfvvPnmjeCcqKcpCrnKqk';
+    
+    document.getElementById('waitlist-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = e.target.email.value;
+      const button = e.target.querySelector('button');
+      
+      button.textContent = 'Joining...';
+      button.disabled = true;
+      
+      try {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            email: email,
+            referral_source: 'aitrinitysymphony.com',
+            verification_status: 'pending'
+          })
+        });
+        
+        if (response.ok || response.status === 201) {
+          document.getElementById('waitlist-form').style.display = 'none';
+          document.getElementById('success-msg').classList.add('show');
+        } else {
+          throw new Error('Failed to submit');
+        }
+      } catch (err) {
+        button.textContent = 'Get Early Access';
+        button.disabled = false;
+        alert('Something went wrong. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>
