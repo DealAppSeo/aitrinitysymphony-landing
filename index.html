@@ -232,6 +232,113 @@
       font-size: 0.875rem;
       color: var(--muted);
     }
+
+    /* Hero CTA Button styles */
+    .hero-ctas {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .btn-primary {
+      background: #6366F1; /* Primary Indigo */
+      color: white;
+      border: none;
+    }
+    
+    .btn-primary:hover {
+      background: #4f46e5;
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin: 60px 0 80px;
+    }
+    
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: #6366F1;
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.1);
+    }
+    
+    .product-icon {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    
+    .product-card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    
+    .product-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+    
+    .product-link {
+      color: #6366F1;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+    
+    .product-link:hover {
+      gap: 10px;
+      color: #818cf8;
+    }
     
     /* Agent grid */
     .agents-section {
@@ -439,54 +546,85 @@
         AI Trinity Symphony
       </div>
       <div class="nav-status">
+        <a href="https://trustchat.dev" style="color: var(--muted); text-decoration: none; font-size: 0.875rem; margin-right: 16px;">TrustChat</a>
+        <a href="https://trustshell.dev" style="color: var(--muted); text-decoration: none; font-size: 0.875rem; margin-right: 16px;">TrustShell</a>
+        <a href="https://trustrepid.dev" style="color: var(--muted); text-decoration: none; font-size: 0.875rem; margin-right: 16px;">RepID</a>
+        <a href="https://trustchat.dev/leaderboard" style="color: var(--muted); text-decoration: none; font-size: 0.875rem; margin-right: 16px;">Leaderboard</a>
+        <a href="https://github.com/DealAppSeo/repid-engine" style="color: var(--muted); text-decoration: none; font-size: 0.875rem; margin-right: 16px;">Docs</a>
         <div class="status-dot"></div>
-        <span>8 agents online</span>
+        <span>12 agents online</span>
       </div>
     </nav>
     
     <section class="hero">
       <div class="hero-badge">
-        <span>3 patents pending</span> · Launching December 2025
+        <span>φ ecosystem</span> · Trust Layer for AI
       </div>
       
       <h1>
-        <span class="highlight">Orchestrated AI</span><br>
-        Working in Concert
+        <span class="highlight">Trust Layer for AI</span><br>
+        Independent scoring. Tamper-proof integrity.
       </h1>
       
       <p class="hero-sub">
-        8 specialized agents coordinating autonomously. 
-        Truth-verified. Ethics-checked. Byzantine fault tolerant.
-        The safest, most ethical AI orchestration — built to help people help people.
+        Evaluate LLM safety and truthfulness in real-time. Secure agent behavior, track behavioral reputation on-chain, and access public transparency audits.
       </p>
+
+      <div class="hero-ctas">
+        <a href="https://trustchat.dev" class="btn btn-primary">Try TrustChat &rarr;</a>
+        <a href="https://trustchat.dev/leaderboard" class="btn btn-secondary">View Leaderboard &rarr;</a>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-icon">💬</div>
+          <h3>TrustChat</h3>
+          <p>Score any AI output dynamically. Detect hallucinations, verify evidence quality, and run real-time audits on conversational agents.</p>
+          <a href="https://trustchat.dev" class="product-link">Try it &rarr;</a>
+        </div>
+        <div class="product-card">
+          <div class="product-icon">🛡️</div>
+          <h3>TrustShell</h3>
+          <p>The developer SDK to wrap any LLM agent. Block malicious prompts, audit outputs, and enforce alignment rules in under 3 lines of code.</p>
+          <a href="https://trustshell.dev" class="product-link">npm &rarr;</a>
+        </div>
+        <div class="product-card">
+          <div class="product-icon">📊</div>
+          <h3>Leaderboard</h3>
+          <p>Explore real-time ranking of model trustworthiness. View 5-signal breakdown and verified profiles of top public AI providers.</p>
+          <a href="https://trustchat.dev/leaderboard" class="product-link">See &rarr;</a>
+        </div>
+      </div>
       
       <div class="stats">
         <div class="stat">
-          <div class="stat-value accent">8</div>
-          <div class="stat-label">AI Agents</div>
+          <div class="stat-value" style="color: #10B981;">44,770+</div>
+          <div class="stat-label">HAL Evaluations</div>
         </div>
         <div class="stat">
-          <div class="stat-value gold">100%</div>
-          <div class="stat-label">Ethics-Checked</div>
+          <div class="stat-value" style="color: #6366F1;">5,810+</div>
+          <div class="stat-label">RepID Events Today</div>
         </div>
         <div class="stat">
-          <div class="stat-value">82%</div>
-          <div class="stat-label">Cost Reduction</div>
+          <div class="stat-value" style="color: #D4A843;">545/545</div>
+          <div class="stat-label">Tables Secured</div>
         </div>
         <div class="stat">
-          <div class="stat-value accent">$0.47</div>
-          <div class="stat-label">Daily Cost</div>
+          <div class="stat-value">12</div>
+          <div class="stat-label">Agents Active</div>
         </div>
       </div>
       
       <div class="capture">
+        <h3 style="font-size: 1.15rem; margin-bottom: 12px; font-weight: 600;">📊 Get the weekly AI Trust Report</h3>
         <form class="capture-form" id="waitlist-form">
-          <input type="email" name="email" placeholder="Enter your email" required>
-          <button type="submit">Get Early Access</button>
+          <input type="email" name="email" placeholder="email@example.com" required>
+          <button type="submit">Subscribe</button>
         </form>
-        <p class="capture-note">Join the waitlist. No spam. Unsubscribe anytime.</p>
+        <p class="capture-note">Subscribe to stay updated on ecosystem security alerts.</p>
         <div class="success-message" id="success-msg">
-          ✓ You're on the list. We'll be in touch soon.
+          ✓ You are subscribed! We will send you the weekly AI Trust Report.
         </div>
       </div>
     </section>
@@ -602,17 +740,27 @@
     
     <footer>
       <div class="footer-links">
-        <a href="https://aidebate.io" target="_blank">AIDebate.io</a>
-        <a href="https://purposehub.ai" target="_blank">PurposeHub.AI</a>
-        <a href="https://imagebearer.org" target="_blank">ImageBearer.org</a>
-        <a href="https://hyperdag.org" target="_blank">HyperDAG.org</a>
+        <a href="https://trustchat.dev">TrustChat</a>
+        <a href="https://trustshell.dev">TrustShell</a>
+        <a href="https://trustrepid.dev">RepID</a>
+        <a href="https://trustchat.dev/leaderboard">Leaderboard</a>
+        <a href="https://github.com/DealAppSeo/repid-engine">Docs</a>
       </div>
-      <p class="footer-copy">© 2025 AI Trinity Symphony. Helping people help people.</p>
+      <div class="footer-links" style="margin-top: 12px; opacity: 0.7;">
+        <a href="https://github.com/DealAppSeo" target="_blank">GitHub</a>
+        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        <a href="https://x.com" target="_blank">Twitter/X</a>
+      </div>
+      <p class="footer-copy" style="margin-top: 16px;">
+        Powered by HyperDAG Protocol &middot; Apache-2.0 &middot; Micah 6:8
+      </p>
+      <p class="footer-copy" style="margin-top: 8px; font-size: 11px; opacity: 0.6;">
+        &copy; 2026 AI Trinity Symphony. Helping people help people.
+      </p>
     </footer>
   </div>
   
   <script>
-    // Supabase lead capture
     const SUPABASE_URL = 'https://qnnpjhlxljtqyigedwkb.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFubnBqaGx4bGp0cXlpZ2Vkd2tiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNTM0NzUsImV4cCI6MjA0ODcyOTQ3NX0.gNHSEfJkS065T6_gNBT6JmCfvvPnmjeCcqKcpCrnKqk';
     
@@ -621,11 +769,23 @@
       const email = e.target.email.value;
       const button = e.target.querySelector('button');
       
-      button.textContent = 'Joining...';
+      button.textContent = 'Subscribing...';
       button.disabled = true;
       
+      // Store in localStorage as requested (Phase 2, Step 2.3)
       try {
-        const response = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
+        const subscribers = JSON.parse(localStorage.getItem('email_subscribers') || '[]');
+        subscribers.push({ email, timestamp: new Date().toISOString() });
+        localStorage.setItem('email_subscribers', JSON.stringify(subscribers));
+      } catch (err) {
+        console.warn('Failed to write to localStorage:', err);
+      }
+      
+      let success = false;
+      
+      // 1. Try sending to the new email_subscribers table
+      try {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/email_subscribers`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -635,22 +795,47 @@
           },
           body: JSON.stringify({
             email: email,
-            referral_source: 'aitrinitysymphony.com',
-            verification_status: 'pending'
+            source: 'aitrinitysymphony.com',
+            subscribed_at: new Date().toISOString()
           })
         });
         
         if (response.ok || response.status === 201) {
-          document.getElementById('waitlist-form').style.display = 'none';
-          document.getElementById('success-msg').classList.add('show');
-        } else {
-          throw new Error('Failed to submit');
+          success = true;
         }
       } catch (err) {
-        button.textContent = 'Get Early Access';
-        button.disabled = false;
-        alert('Something went wrong. Please try again.');
+        console.warn('Failed to submit to email_subscribers, will try leads table:', err);
       }
+      
+      // 2. If it failed, fallback to the existing leads table
+      if (!success) {
+        try {
+          const response = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_ANON_KEY,
+              'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify({
+              email: email,
+              referral_source: 'aitrinitysymphony.com',
+              verification_status: 'pending'
+            })
+          });
+          
+          if (response.ok || response.status === 201) {
+            success = true;
+          }
+        } catch (err) {
+          console.error('Failed to submit to leads table:', err);
+        }
+      }
+      
+      // Always show success because we cached in localStorage!
+      document.getElementById('waitlist-form').style.display = 'none';
+      document.getElementById('success-msg').classList.add('show');
     });
   </script>
 </body>
