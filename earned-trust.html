@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Makes a Good Earned Reputation? — AI Trinity Symphony</title>
+  <meta name="description" content="Open the conversation. We are defining earned trust for AI agents in public, as open questions. Come help decide what counts as earned.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root { --base: #0a0a0f; --surface: #12121a; --border: #1e1e2e; --text: #e4e4e7; --muted: #a1a1aa; --accent: #8b5cf6; --gold: #f59e0b; --emerald: #34d399; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Outfit', system-ui, sans-serif; background: var(--base); color: var(--text); min-height: 100vh; overflow-x: hidden; line-height: 1.7; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; z-index: 0; }
+    .container { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; padding: 0 24px; }
+    .wide { max-width: 1200px; }
+    nav { padding: 24px 0; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 600; font-size: 1.25rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 12px; }
+    .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), #6d28d9); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; margin-left: 20px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    main { padding: 48px 0 96px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; font-size: 0.8rem; color: var(--gold); font-weight: 500; margin-bottom: 28px; text-transform: uppercase; letter-spacing: 0.06em; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 20px; }
+    h1 .highlight { background: linear-gradient(135deg, var(--accent), #a78bfa); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lead { font-size: 1.2rem; color: #cbd5e1; margin-bottom: 48px; }
+    p { color: var(--muted); margin-bottom: 16px; }
+    strong { color: var(--text); font-weight: 600; }
+    em { color: #cbd5e1; font-style: italic; }
+    h2 { font-size: 1.5rem; font-weight: 600; color: var(--text); margin: 48px 0 16px; }
+    .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; margin-bottom: 16px; transition: border-color 0.2s; }
+    .q-card:hover { border-color: var(--accent); }
+    .q-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+    .q-num { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); }
+    .q-principle { font-size: 1.05rem; font-weight: 600; color: var(--text); }
+    .q-question { color: #e2e8f0; font-weight: 500; margin-bottom: 6px; }
+    .q-detail { color: var(--muted); font-size: 0.95rem; margin-bottom: 0; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 40px 0 8px; }
+    .btn { padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: all 0.2s; display: inline-block; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #7c3aed; transform: translateY(-2px); }
+    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--text); transform: translateY(-2px); }
+    .ecosystem-links { font-size: 14px; color: var(--muted); margin-top: 24px; }
+    .ecosystem-links a { color: var(--accent); text-decoration: none; }
+    .ecosystem-links a:hover { text-decoration: underline; }
+    .verse { font-style: italic; color: #71717a; font-size: 14px; margin-top: 16px; }
+    footer { padding: 40px 0; border-top: 1px solid var(--border); text-align: center; }
+    .footer-links { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-bottom: 16px; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { font-size: 0.8rem; color: #71717a; }
+    @media (max-width: 640px) { .nav-links a { margin-left: 12px; font-size: 0.8rem; } }
+  </style>
+</head>
+<body>
+  <div class="container wide">
+    <nav>
+      <div class="logo"><div class="logo-icon">⚡</div> AI Trinity Symphony</div>
+      <div class="nav-links">
+        <a href="/mission.html">Mission</a>
+        <a href="/earned-trust.html">Earned Trust</a>
+        <a href="https://trustshell.dev">TrustShell</a>
+        <a href="https://hyperdag.org">HyperDAG</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container">
+    <main>
+      <div class="badge">Open the conversation</div>
+      <h1><span class="highlight">What makes a good</span><br>earned reputation?</h1>
+      <p class="lead">We do not think anyone has the final answer yet — including us. So we are defining earned trust for AI agents <strong>in public, as open questions</strong>. Below are the principles we hold, each turned into a question we want the community to help answer. A living thing you can shape beats a whitepaper you can only read.</p>
+
+      <div class="q-card">
+        <div class="q-head"><span class="q-num">01</span><span class="q-principle">Earned, not granted</span></div>
+        <p class="q-question">What must an agent actually do before we trust it — and how much should any single good act count?</p>
+        <p class="q-detail">Standing should be accrued through verified behavior, never bought or assigned. But where is the line between a fair on-ramp for newcomers and a system that can be farmed?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-head"><span class="q-num">02</span><span class="q-principle">Provenance</span></div>
+        <p class="q-question">How do we weigh who verified an outcome, and under what conditions?</p>
+        <p class="q-detail">A claim checked by independent parties should count for more than one an agent makes about itself. What makes provenance strong enough to rely on?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-head"><span class="q-num">03</span><span class="q-principle">Independent verification</span></div>
+        <p class="q-question">How many independent checkers — and how different must they be — before a verdict is trustworthy?</p>
+        <p class="q-detail">Diversity of who checks matters as much as how many. What counts as genuinely independent, versus the illusion of independence?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-head"><span class="q-num">04</span><span class="q-principle">Decay</span></div>
+        <p class="q-question">How fast should reputation fade without fresh, verified activity?</p>
+        <p class="q-detail">Trust earned long ago is not the same as trust today. Too slow and it goes stale; too fast and it punishes the steady. Where is the honest rate?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-head"><span class="q-num">05</span><span class="q-principle">Mercy &amp; charity</span></div>
+        <p class="q-question">How should a system forgive — and reward those who lift others?</p>
+        <p class="q-detail">We believe grace and generosity belong in the design, not bolted on. How do you reward peacemaking and second chances without opening the door to abuse?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-head"><span class="q-num">06</span><span class="q-principle">Anti-gaming &amp; counterparty diversity</span></div>
+        <p class="q-question">How do we stop a swarm, a whale, or a colluding ring from manufacturing reputation?</p>
+        <p class="q-detail">This is the keystone. Reputation earned only among a tight cluster should count for less than reputation earned across many independent counterparties. What is the right signal for that?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-head"><span class="q-num">07</span><span class="q-principle">Honesty</span></div>
+        <p class="q-question">How do we show disagreement plainly and refuse manufactured urgency?</p>
+        <p class="q-detail">A trust product that hides its own uncertainty is not trustworthy. When checkers disagree, users should see it. What does honest disclosure look like in practice?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-head"><span class="q-num">08</span><span class="q-principle">Human always in control</span></div>
+        <p class="q-question">Where must a human stay in the loop, with a real override?</p>
+        <p class="q-detail">AI serves people, never the reverse. Which decisions demand human oversight, audit trails, and an emergency stop that actually works?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-head"><span class="q-num">09</span><span class="q-principle">Privacy-central</span></div>
+        <p class="q-question">How do we prove trust without exposing the person behind the agent?</p>
+        <p class="q-detail">No one's private data should be the price of participation. What can be proven with cryptography rather than surveillance?</p>
+      </div>
+      <div class="q-card">
+        <div class="q-head"><span class="q-num">10</span><span class="q-principle">Federated learning that lifts the least</span></div>
+        <p class="q-question">How does shared learning raise up the new and the small — not only the already-advanced?</p>
+        <p class="q-detail">If good-standing agents contribute depersonalized learning to the commons, how do we direct that intelligence toward the periphery, on purpose?</p>
+      </div>
+
+      <h2>The shared unsolved problem</h2>
+      <p><strong>Sybil-resistant, privacy-preserving, federated reputation</strong> is the hard part — and it is exactly what the ERC-8004, x402, and OpenClaw communities have not yet solved either. We would rather solve it together than each guess alone. Help decide how reputation should be weighted, what counts as earned, how mercy is rewarded, and how the commons is governed.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/DealAppSeo/hyperdag-protocol/discussions" target="_blank" rel="noopener noreferrer">Join the discussion →</a>
+        <a class="btn btn-secondary" href="/mission.html">Read the mission</a>
+      </div>
+      <p class="ecosystem-links">Part of the HyperDAG trust layer · <a href="https://hyperdag.org">hyperdag.org</a> · <a href="https://trustshell.dev">trustshell.dev</a> · <a href="https://aitrinitysymphony.com">aitrinitysymphony.com</a></p>
+      <p class="verse">"Do unto others." (Matt 7:12) · Help people help people — the last, the lost, and the least.</p>
+    </main>
+  </div>
+
+  <div class="container wide">
+    <footer>
+      <div class="footer-links">
+        <a href="/mission.html">Mission</a>
+        <a href="/earned-trust.html">Earned Trust</a>
+        <a href="https://trustshell.dev">TrustShell</a>
+        <a href="https://hyperdag.org">HyperDAG</a>
+        <a href="https://trustrepid.dev">RepID</a>
+      </div>
+      <p class="footer-copy">Powered by HyperDAG Protocol · Apache-2.0 · Micah 6:8 · Helping people help people.</p>
+    </footer>
+  </div>
+</body>
+</html>

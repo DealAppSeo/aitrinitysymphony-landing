@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Earned Trust Thesis — AI Trinity Symphony</title>
+  <meta name="description" content="Safe, ethical, democratized AI — for the people, by the people. The founding belief behind AI Trinity Symphony and HyperDAG, stated honestly as a hypothesis under test.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --base: #0a0a0f; --surface: #12121a; --border: #1e1e2e;
+      --text: #e4e4e7; --muted: #a1a1aa; --accent: #8b5cf6; --gold: #f59e0b;
+      --emerald: #34d399;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Outfit', system-ui, sans-serif; background: var(--base); color: var(--text); min-height: 100vh; overflow-x: hidden; line-height: 1.7; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; z-index: 0; }
+    .container { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; padding: 0 24px; }
+    .wide { max-width: 1200px; }
+    nav { padding: 24px 0; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 600; font-size: 1.25rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 12px; }
+    .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), #6d28d9); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; margin-left: 20px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    main { padding: 48px 0 96px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; font-size: 0.8rem; color: var(--gold); font-weight: 500; margin-bottom: 28px; text-transform: uppercase; letter-spacing: 0.06em; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 20px; }
+    h1 .highlight { background: linear-gradient(135deg, var(--accent), #a78bfa); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lead { font-size: 1.2rem; color: #cbd5e1; margin-bottom: 48px; }
+    h2 { font-size: 1.5rem; font-weight: 600; color: var(--text); margin: 48px 0 16px; }
+    p { color: var(--muted); margin-bottom: 16px; }
+    strong { color: var(--text); font-weight: 600; }
+    em { color: #cbd5e1; font-style: italic; }
+    ul { list-style: none; margin: 0 0 16px; padding: 0; }
+    li { color: var(--muted); margin-bottom: 16px; padding-left: 20px; position: relative; }
+    li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+    .status-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 32px; margin: 32px 0; }
+    .status-card p:last-child { margin-bottom: 0; }
+    .verified { color: var(--emerald); }
+    .gate { color: var(--gold); }
+    .unproven { color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 40px 0 8px; }
+    .btn { padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: all 0.2s; display: inline-block; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #7c3aed; transform: translateY(-2px); }
+    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--text); transform: translateY(-2px); }
+    .ecosystem-links { font-size: 14px; color: var(--muted); margin-top: 24px; }
+    .ecosystem-links a { color: var(--accent); text-decoration: none; }
+    .ecosystem-links a:hover { text-decoration: underline; }
+    .verse { font-style: italic; color: #71717a; font-size: 14px; margin-top: 16px; }
+    footer { padding: 40px 0; border-top: 1px solid var(--border); text-align: center; }
+    .footer-links { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-bottom: 16px; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { font-size: 0.8rem; color: #71717a; }
+    @media (max-width: 640px) { .nav-links a { margin-left: 12px; font-size: 0.8rem; } }
+  </style>
+</head>
+<body>
+  <div class="container wide">
+    <nav>
+      <div class="logo"><div class="logo-icon">⚡</div> AI Trinity Symphony</div>
+      <div class="nav-links">
+        <a href="/mission.html">Mission</a>
+        <a href="/earned-trust.html">Earned Trust</a>
+        <a href="https://trustshell.dev">TrustShell</a>
+        <a href="https://hyperdag.org">HyperDAG</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container">
+    <main>
+      <div class="badge">The Earned Trust Thesis</div>
+      <h1><span class="highlight">Safe, ethical, democratized AI</span><br>— for the people, by the people.</h1>
+      <p class="lead">This is the founding belief the whole system serves. We say it honestly: this is a <strong>thesis and a hope we are testing and building in the open</strong> — not a proven fact. Where a claim is verified, we say so. Where it is aspiration, we say that too.</p>
+
+      <h2>The belief</h2>
+      <p>We believe an <strong>earned-trust agentic ecosystem</strong> can help lead to safe, ethical, democratized AI — for the people, by the people. Not because we assert it, but because trust that is <em>earned, verifiable, and owned by the person</em> is the one foundation that big-tech capture cannot quietly take.</p>
+
+      <h2>The problem we answer</h2>
+      <p>AI's value — and its power to decide what is <em>true</em> — is concentrating in a few hands. In that world, "trust" is a claim a platform makes about itself, and the value flows upward. We think the counter-move is to make trust <strong>earned, not granted; verifiable, not asserted; and portable, not locked in a walled garden</strong> — so the majority of the value, and the authority over what counts as true, stays with people.</p>
+
+      <h2>The mechanism (why the design serves the mission)</h2>
+      <ul>
+        <li><strong>Earned trust made evidence.</strong> Reputation is provenance-weighted, independently verified, and decay-aware. You cannot buy standing; you accrue it through verified behavior, and you can lose it for cause.</li>
+        <li><strong>Designed to resist capture.</strong> A Sybil swarm or a single well-funded actor should not be able to farm or purchase the reputation that matters — so trust cannot be counterfeited into the hands of the powerful. This anti-capture layer is the keystone we are building now.</li>
+        <li><strong>Federated learning that lifts the least.</strong> Good-standing agents share depersonalized learning back to the commons, directed to raise up the new and the small — not only to compound the already-advanced. Privacy is central; no person's data is the price. (Aspiration, being designed.)</li>
+        <li><strong>Proofs, not promises.</strong> Every claim leaves a verifiable receipt; disagreement is shown honestly; there is no manufactured urgency. A trust product that isn't trustworthy is the one thing we will not ship.</li>
+      </ul>
+      <p>Put together: earned trust → value and truth stay in people's hands → people are equipped to help people.</p>
+
+      <h2>For the people, by the people</h2>
+      <p><strong>By the people:</strong> the protocol's parameters are meant to be governed by its participants — the rules and thresholds — not dictated from the top. We fix the <em>constitution</em> (the principles) and let the <em>laws</em> be learned and voted, so the economy can adapt without being captured.</p>
+      <p><strong>For the people:</strong> individuals use it freely. The value that enterprise use generates is meant to flow back to the commons, not to a founder's pocket.</p>
+
+      <h2>The non-profit steward (our intent)</h2>
+      <p>The credibly-neutral way to hold "value in the hands of the people" is for the commons to be stewarded by a non-profit — one that holds the defensive IP so no one can enclose and gate the tech, directs enterprise licensing value back to the ecosystem and the mission, and safeguards the protocol's service to the last, the lost, and the least. Defensive patents held by a steward, individuals free forever, enterprise funding the commons: that is the shape of credible neutrality we are aiming for. We are framing the role in the open and building toward it.</p>
+
+      <h2>Help people help people</h2>
+      <p>The technology is instrumental. The point is human flourishing — and especially the last, the lost, and the least. That is why mercy and charity are meant to be written into the design, not bolted on: a trust economy that rewards grace and lifts the periphery is also, not by coincidence, the one that is hardest to game and easiest to believe.</p>
+
+      <h2>The honest status (a hypothesis under test)</h2>
+      <div class="status-card">
+        <p><strong class="verified">Verified.</strong> Verification integrity holds under adversarial pressure across independent model families. Reputation earning, decay, anti-whale damping, and demotion-for-cause run in production.</p>
+        <p><strong class="gate">The open gate.</strong> Reputation is farmable today. The anti-Sybil layer — the thing that makes reputation trustworthy before it gates anything real — is the keystone we are building.</p>
+        <p><strong class="unproven">Unproven, and we say so.</strong> Whether people will delegate to agents at all; whether the federated-learning and charity mechanisms work at scale. We are testing, not asserting.</p>
+      </div>
+
+      <h2>Come build it with us</h2>
+      <p>The hardest parts of this — <strong>Sybil-resistant, privacy-preserving, federated reputation</strong> — are the same parts the broader agent community has not yet solved. This is not a pitch; it's an invitation. Help decide how reputation should be weighted, what counts as earned, how mercy is rewarded, and how the commons is governed.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/earned-trust.html">What makes a good earned reputation? →</a>
+        <a class="btn btn-secondary" href="https://github.com/DealAppSeo/hyperdag-protocol" target="_blank" rel="noopener noreferrer">Read the protocol</a>
+      </div>
+      <p class="ecosystem-links">Part of the HyperDAG trust layer · <a href="https://hyperdag.org">hyperdag.org</a> · <a href="https://trustshell.dev">trustshell.dev</a> · <a href="https://aitrinitysymphony.com">aitrinitysymphony.com</a></p>
+      <p class="verse">"Whatever is true, whatever is noble, whatever is right… think on these things." (Phil 4:8) · Help people help people — the last, the lost, and the least.</p>
+    </main>
+  </div>
+
+  <div class="container wide">
+    <footer>
+      <div class="footer-links">
+        <a href="/mission.html">Mission</a>
+        <a href="/earned-trust.html">Earned Trust</a>
+        <a href="https://trustshell.dev">TrustShell</a>
+        <a href="https://hyperdag.org">HyperDAG</a>
+        <a href="https://trustrepid.dev">RepID</a>
+      </div>
+      <p class="footer-copy">Powered by HyperDAG Protocol · Apache-2.0 · Micah 6:8 · Helping people help people.</p>
+    </footer>
+  </div>
+</body>
+</html>
