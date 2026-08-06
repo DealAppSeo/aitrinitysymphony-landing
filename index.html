@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Trinity Symphony — Orchestrated Intelligence</title>
-  <meta name="description" content="8 AI agents working in concert. 82% cost reduction. Helping people help people.">
+  <meta name="description" content="12 AI agents working in concert. HAL hallucination scoring, portable RepID reputation, and on-chain attestation on Base Sepolia. Helping people help people.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <style>
@@ -587,7 +587,7 @@
           <div class="product-icon">🛡️</div>
           <h3>TrustShell</h3>
           <p>The developer SDK to wrap any LLM agent. Block malicious prompts, audit outputs, and enforce alignment rules in under 3 lines of code.</p>
-          <a href="https://trustshell.dev" class="product-link">npm &rarr;</a>
+          <a href="https://www.npmjs.com/package/@hyperdag/trustshell" class="product-link">npm &rarr;</a>
         </div>
         <div class="product-card">
           <div class="product-icon">📊</div>
@@ -599,33 +599,38 @@
       
       <div class="stats">
         <div class="stat">
-          <div class="stat-value" style="color: #10B981;">44,770+</div>
-          <div class="stat-label">HAL Evaluations</div>
+          <div class="stat-value" style="color: #10B981;">147,690</div>
+          <div class="stat-label">HAL classifications</div>
         </div>
         <div class="stat">
-          <div class="stat-value" style="color: #6366F1;">5,810+</div>
-          <div class="stat-label">RepID Events Today</div>
+          <div class="stat-value" style="color: #6366F1;">22,239</div>
+          <div class="stat-label">Real Plonky3 proofs</div>
         </div>
         <div class="stat">
-          <div class="stat-value" style="color: #D4A843;">545/545</div>
-          <div class="stat-label">Tables Secured</div>
+          <div class="stat-value" style="color: #D4A843;">12</div>
+          <div class="stat-label">Agents minted on-chain</div>
         </div>
         <div class="stat">
-          <div class="stat-value">12</div>
-          <div class="stat-label">Agents Active</div>
+          <div class="stat-value">1.2.0</div>
+          <div class="stat-label">@hyperdag/trustshell on npm</div>
         </div>
       </div>
+      <p style="text-align:center;font-size:0.8rem;color:var(--muted);margin-top:-8px;">
+        Verified 2026-08-06 against the live engine. Check them yourself:
+        <a href="https://repid-engine-production.up.railway.app/api/v1/hal/stats" style="color:var(--muted);">/hal/stats</a> ·
+        <a href="https://repid-engine-production.up.railway.app/api/v1/stats" style="color:var(--muted);">/stats</a>
+      </p>
       
       <div class="capture">
-        <h3 style="font-size: 1.15rem; margin-bottom: 12px; font-weight: 600;">📊 Get the weekly AI Trust Report</h3>
-        <form class="capture-form" id="waitlist-form">
-          <input type="email" name="email" placeholder="email@example.com" required>
-          <button type="submit">Subscribe</button>
-        </form>
-        <p class="capture-note">Subscribe to stay updated on ecosystem security alerts.</p>
-        <div class="success-message" id="success-msg">
-          ✓ You are subscribed! We will send you the weekly AI Trust Report.
-        </div>
+        <h3 style="font-size: 1.15rem; margin-bottom: 12px; font-weight: 600;">Install the trust harness</h3>
+        <pre style="background:#0a0f1a;border:1px solid #334155;border-radius:8px;padding:14px;overflow-x:auto;text-align:left;margin:0 0 10px;"><code>npm install @hyperdag/trustshell</code></pre>
+        <p class="capture-note">
+          Keyless out of the box &mdash; HAL scoring, RepID reads and ZK proofs need no API key.
+          <a href="https://www.npmjs.com/package/@hyperdag/trustshell" style="color:var(--muted);">npm</a> ·
+          <a href="https://www.trustshell.dev/docs/getting-started" style="color:var(--muted);">quickstart</a> ·
+          <a href="https://sepolia.basescan.org/address/0x8004A818BFB912233c491871b3d84c89A494BD9e" style="color:var(--muted);">IdentityRegistry</a> ·
+          <a href="https://sepolia.basescan.org/address/0x8004B663056A597Dffe9eCcC1965A193B7388713" style="color:var(--muted);">ReputationRegistry</a>
+        </p>
       </div>
     </section>
     
@@ -662,7 +667,7 @@
     
     <section class="agents-section">
       <p class="section-label">The Symphony</p>
-      <h2 class="section-title">8 Specialized Agents, One Mission</h2>
+      <h2 class="section-title">12 Specialized Agents, One Mission</h2>
       
       <div class="agents-grid">
         <div class="agent-card">
@@ -763,80 +768,6 @@
   <script>
     const SUPABASE_URL = 'https://qnnpjhlxljtqyigedwkb.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFubnBqaGx4bGp0cXlpZ2Vkd2tiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNTM0NzUsImV4cCI6MjA0ODcyOTQ3NX0.gNHSEfJkS065T6_gNBT6JmCfvvPnmjeCcqKcpCrnKqk';
-    
-    document.getElementById('waitlist-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = e.target.email.value;
-      const button = e.target.querySelector('button');
-      
-      button.textContent = 'Subscribing...';
-      button.disabled = true;
-      
-      // Store in localStorage as requested (Phase 2, Step 2.3)
-      try {
-        const subscribers = JSON.parse(localStorage.getItem('email_subscribers') || '[]');
-        subscribers.push({ email, timestamp: new Date().toISOString() });
-        localStorage.setItem('email_subscribers', JSON.stringify(subscribers));
-      } catch (err) {
-        console.warn('Failed to write to localStorage:', err);
-      }
-      
-      let success = false;
-      
-      // 1. Try sending to the new email_subscribers table
-      try {
-        const response = await fetch(`${SUPABASE_URL}/rest/v1/email_subscribers`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': SUPABASE_ANON_KEY,
-            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-            'Prefer': 'return=minimal'
-          },
-          body: JSON.stringify({
-            email: email,
-            source: 'aitrinitysymphony.com',
-            subscribed_at: new Date().toISOString()
-          })
-        });
-        
-        if (response.ok || response.status === 201) {
-          success = true;
-        }
-      } catch (err) {
-        console.warn('Failed to submit to email_subscribers, will try leads table:', err);
-      }
-      
-      // 2. If it failed, fallback to the existing leads table
-      if (!success) {
-        try {
-          const response = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'apikey': SUPABASE_ANON_KEY,
-              'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-              'Prefer': 'return=minimal'
-            },
-            body: JSON.stringify({
-              email: email,
-              referral_source: 'aitrinitysymphony.com',
-              verification_status: 'pending'
-            })
-          });
-          
-          if (response.ok || response.status === 201) {
-            success = true;
-          }
-        } catch (err) {
-          console.error('Failed to submit to leads table:', err);
-        }
-      }
-      
-      // Always show success because we cached in localStorage!
-      document.getElementById('waitlist-form').style.display = 'none';
-      document.getElementById('success-msg').classList.add('show');
-    });
   </script>
 </body>
 </html>
