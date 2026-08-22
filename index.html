@@ -612,9 +612,26 @@
   </div>
   
   <script>
-    // Supabase lead capture
+    // Supabase lead capture.
+    //
+    // This key is PUBLIC by design. A Supabase publishable key authenticates as
+    // the `anon` Postgres role and is meant to ship in page source; what protects
+    // the data is RLS, not secrecy. `public.leads` allows anon INSERT and nothing
+    // else — no SELECT, so this key cannot read the lead list back.
+    //
+    // It replaces a LEGACY anon JWT that had been here since launch. Legacy JWTs
+    // were disabled project-wide on 2026-08-12, so every submission returned
+    // `401 Invalid API key` — and `leads` additionally had RLS on with zero
+    // policies, denying the insert regardless. The form captured ONE lead in 217
+    // days and reported nothing, because the catch block below only resets the
+    // button. Fixed 2026-08-15.
+    //
+    // Do NOT change the fetch below to `Prefer: return=representation`. The
+    // insert-only policy has no SELECT, so reading the row back would 401 — and
+    // "fixing" that by adding a SELECT policy would make every lead's email
+    // readable by anyone who views source.
     const SUPABASE_URL = 'https://qnnpjhlxljtqyigedwkb.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFubnBqaGx4bGp0cXlpZ2Vkd2tiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzMxNTM0NzUsImV4cCI6MjA0ODcyOTQ3NX0.gNHSEfJkS065T6_gNBT6JmCfvvPnmjeCcqKcpCrnKqk';
+    const SUPABASE_ANON_KEY = 'sb_publishable_oB_TJLDYhncvMtqX7lLFjw_UY6RvwmK';
     
     document.getElementById('waitlist-form').addEventListener('submit', async (e) => {
       e.preventDefault();
